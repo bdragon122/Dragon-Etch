@@ -1,0 +1,9 @@
+using System;
+using DragonEtch.Windows;
+public class Parity {
+ public static void Main(){
+ int[] v={0,11,72,128,160,210,255,30,92,14,200,0,158,75,255,128,0,64,240,10,255,0,205,127};
+ for(int m=0;m<6;m++)for(int k=0;k<3;k++)
+  Console.WriteLine("["+string.Join(", ",PhotoCore.Process(v,6,m,k*13-13,80+20*k,80+20*k,k==2,128))+"]");
+ }
+}

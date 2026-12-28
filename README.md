@@ -1,51 +1,13 @@
-# Dragon Etch 🐉
+# Dragon Etch for Windows 🐉
 
-Hi, I'm Daniel. I originally started making Dragon Etch for myself after getting a Hanboost T1 Pro. I wanted an app that let me do a bit more with my little engraver without having to sit at a PC every time I wanted to make something.
+This is the separate Windows development branch of Dragon Etch for Hanboost T1 Pro. Daniel started Dragon Etch for his own engraver and decided to share it openly with the community.
 
-It's turned into quite a project! There seems to be quite a bit of interest from other Hanboost owners, so I've decided to make it free and open source rather than keep it to myself.
+**Windows 0.1.1 is an early, offline-only alpha.** The portable Windows x64 app has a native WPF desktop layout, light/dark themes, image import and photo-processing previews. It cannot connect to or operate a laser. The Windows GUI has not yet been tested on a real Windows desktop.
 
-## What it does
+- [Windows source and build instructions](windows/README.md)
+- [Windows contributor guide](windows/CONTRIBUTING.md)
+- [Windows test results](windows/TEST-RESULTS.txt)
+- [Releases](https://github.com/bdragon122/Dragon-Etch/releases)
+- [Android development and released beta (main branch)](https://github.com/bdragon122/Dragon-Etch/tree/main)
 
-- Connects directly to the Hanboost T1 Pro over Wi-Fi.
-- Works with images, traced outlines and combined engraving modes.
-- Lets you adjust photos, preview dithering and use crosshatch fills.
-- Has material presets, a job preview and an estimated engraving time.
-- Includes an offline simulation mode for trying things out without connecting the laser.
-- Supports Android phones and tablets, including foldables.
-
-The main focus for now is the T1 Pro with the 0.5W and 1.6W modules. Other machines aren't supported at this stage.
-
-## Getting hold of it
-
-[Download Dragon Etch 0.14.4 beta 2 for Android](downloads/DragonEtch-0.14.4-beta2.apk?raw=true) · [Installation and first use](INSTALL.md) · [Release notes](RELEASE.md)
-
-I've tested the Guard version on my own T1 Pro with the 1.6 W module. I'm hoping other owners can help test compatibility. Framing defaults to laser off. Optional visible framing uses the engraving laser for one circuit at 0.5% to 3.0%. I haven't tested the 0.5 W module or every firmware version.
-
-![Design with the Sleeping Dragon Leather logo](screenshots/01-Design.jpg)
-
-[Photo](screenshots/02-Photo.jpg) · [Passes](screenshots/03-Passes.jpg) · [Move](screenshots/04-Move.jpg) · [Device](screenshots/05-Device.jpg)
-
-Screenshots are from the earlier 0.14.0 foldable layout. Home confirmation and job recovery have changed since then.
-
-[Build from source](BUILD.md) · [Privacy](PRIVACY.md)
-
-## Helping out
-
-I'm doing this as a hobby, so I really appreciate anyone willing to give it a go, report bugs or suggest improvements. If you spot something odd, please open an [issue](https://github.com/bdragon122/Dragon-Etch/issues) and include your app version, phone or tablet, Android version and laser module if you know them. Please don't post personal details in public issues.
-
-## A little laser safety
-
-This is still in development, so start with the offline preview before trying a job on the machine. Follow the engraver manufacturer's safety instructions, use suitable eye protection, enclosure and extraction, and never leave a running laser unattended. Keep the physical power cutoff within reach; don't rely on a wireless stop button alone.
-
-## Reading the code
-
-[Start here](CONTRIBUTING.md) to follow an engraving from import to playback, run the tests or work on a feature.
-
-## Licence
-
-Dragon Etch is being released under the [GNU GPL v3](LICENSE). You're welcome to use it, learn from it and share your improvements under the terms of the licence.
-
-Thanks for taking an interest in my little project!
-
-Daniel
-
+GPL v3. Please report bugs in GitHub issues and identify the platform and version. Never include personal details or credentials.

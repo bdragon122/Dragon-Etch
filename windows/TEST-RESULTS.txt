@@ -1,0 +1,28 @@
+Dragon Etch Windows alpha 0.1
+Microsoft .NET SDK 10.0.405 on Linux, cross-target win-x64
+Self-contained WPF publish succeeded. PE32+ Windows GUI x86-64.
+
+Core tests:
+PASS alpha-composited luma
+PASS aspect fit and sample size
+PASS Jarvis (JJN) binary mode
+PASS Floyd–Steinberg binary mode
+PASS Stucki binary mode
+PASS Threshold binary mode
+PASS standard identity
+PASS greyscale identity
+PASS contour interior excluded
+PASS bed bounds
+
+Parity: 18 fixture comparisons, all six image-processing modes across
+three brightness/contrast/gamma/sharpen parameter combinations. Java
+and C# output files identical. This does not establish full machine-job
+parity, or full outline/hatch parity.
+
+Native Windows GUI launch and manual interaction not tested.
+No machine control in this alpha.
+
+0.1.1: Windows x64 self-contained publish completed successfully
+after adding both palettes, toolbar theme switch, and preference persistence.
+Image processing code unchanged. GUI/theme switching must still be
+tested on Windows. No machine control.
