@@ -5,7 +5,7 @@ class Report {
  static String collect(Socket socket)throws IOException{
  socket.setSoTimeout(8000);
  BufferedReader input=new BufferedReader(new InputStreamReader(socket.getInputStream(),"US-ASCII"));
- StringBuilder report=new StringBuilder("Dragon Etch 0.14.4-beta1 | T1 Pro\n");
+ StringBuilder report=new StringBuilder("Dragon Etch 0.14.4-beta2 | T1 Pro\n");
  for(String request:new String[]{"?","$G","$#","$$"}){
  try{
  socket.getOutputStream().write((request.equals("?")?"?":request+"\n").getBytes("US-ASCII"));

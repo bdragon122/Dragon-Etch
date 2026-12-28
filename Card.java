@@ -4,7 +4,7 @@ import java.net.*;
 import javax.net.SocketFactory;
 class Card {
  static String inspect(Socket s,SocketFactory wifi)throws IOException{
- StringBuilder b=new StringBuilder("Dragon Etch 0.14.4-beta1 · SD check\n");
+ StringBuilder b=new StringBuilder("Dragon Etch 0.14.4-beta2 · SD check\n");
  s.setSoTimeout(6000);
  BufferedReader in=new BufferedReader(new InputStreamReader(s.getInputStream(),"UTF-8"));
  for(String q:new String[]{"?","$I","$SD/List"}){

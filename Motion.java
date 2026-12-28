@@ -75,7 +75,7 @@ class Motion extends Home {
   if(r.contains("|Ov:")&&!r.matches("(?s).*\\|Ov:100,100,100[|>].*"))throw new IOException("Check controller overrides");
  }
  String visible(Socket s,double x,double y,double[][] points,int level)throws IOException{
-  if(level<1||level>10||points.length!=5)throw new IOException("Invalid visible frame");
+  if(level<5||level>30||points.length!=5)throw new IOException("Invalid visible frame");
   double w=points[1][0]-points[0][0],h=points[2][1]-points[1][1];
   if(!(w>=.099&&h>=.099&&w<=51.00001&&h<=51.00001))throw new IOException("Invalid frame size");
   double[][] expected=frame(w,h);

@@ -3,7 +3,7 @@
 This is a hobby project for the Hanboost T1 Pro. Use Android 8 or later. Start with the offline tools. The controller profile is deliberately restrictive and may refuse your particular machine. Do not change your firmware settings to get past a failed check.
 
 1. Finish any current job and check that the machine has stopped. Never switch versions to get around an unresolved SD job. Each app has its own pending record.
-2. Download DragonEtch-0.14.4-beta1.apk from this repository. If you check hashes, compare the APK SHA-256 with [SHA256SUMS](downloads/SHA256SUMS).
+2. Download DragonEtch-0.14.4-beta2.apk from this repository. If you check hashes, compare the APK SHA-256 with [SHA256SUMS](downloads/SHA256SUMS).
 3. Open the APK. If Android asks, allow installation from the app you used to open it, then revoke that permission after installation. Leave Play Protect on. Stop if Android reports a security or signature problem.
 4. Open Dragon Etch, import your own image or sample.svg and try Passes → Simulate job offline. Select the correct module manually. Speeds and powers are material-specific. No preset certifies a setting as safe.
 
@@ -22,3 +22,7 @@ The public package is uk.kes.dragonetch. It installs separately from Guard and A
 Signing certificate SHA-256
 
     ab15f9312cdbe48e8b3f9ec46302a155a982c500d9413e40d357e3dd68b6825a
+
+## Optional visible framing
+
+Under Passes check the fitted module. In Move, start with a laser-off frame. Visible framing fires the engraving laser for one circuit. Choose 0.5% to 3.0% in 0.1% steps and confirm each pass. The app remembers the last confirmed power for each module separately from engraving settings. This percentage is a controller command. Actual output varies and the beam may be invisible, cause injury or ignite material. Keep the enclosure closed, use suitable laser protection and extraction and stay at the physical cutoff. If control is lost, use the physical cutoff immediately. Do not rely on Wi-Fi to stop the laser.

@@ -17,9 +17,9 @@ The main focus for now is the T1 Pro with the 0.5W and 1.6W modules. Other machi
 
 ## Getting hold of it
 
-[Download Dragon Etch 0.14.4 beta 1 for Android](downloads/DragonEtch-0.14.4-beta1.apk?raw=true) · [Installation and first use](INSTALL.md) · [Release notes](RELEASE.md)
+[Download Dragon Etch 0.14.4 beta 2 for Android](downloads/DragonEtch-0.14.4-beta2.apk?raw=true) · [Installation and first use](INSTALL.md) · [Release notes](RELEASE.md)
 
-I've tested the Guard version on my own T1 Pro with the 1.6 W module. I'm hoping other owners can help test compatibility. The public beta keeps the laser off during framing. I haven't tested the 0.5 W module or every firmware version.
+I've tested the Guard version on my own T1 Pro with the 1.6 W module. I'm hoping other owners can help test compatibility. Framing defaults to laser off. Optional visible framing uses the engraving laser for one circuit at 0.5% to 3.0%. I haven't tested the 0.5 W module or every firmware version.
 
 ![Design with the Sleeping Dragon Leather logo](screenshots/01-Design.jpg)
 

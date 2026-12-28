@@ -55,6 +55,7 @@ public class Main extends Activity {
   controls=pages[index]=column();controls.setPadding(dp(14),dp(10),dp(14),dp(16));controls.setBackground(tile(panel,18));deck.addView(controls);
   label(name,19);
  }
+ static String[] frameChoices(){String[] options=new String[27];options[0]="Choose power";for(int i=5;i<=30;i++)options[i-4]=(i/10)+"."+(i%10)+"%";return options;}
  CheckBox litFrame;
  Button frameButton;
  Spinner frameLevel;
@@ -154,7 +155,7 @@ public class Main extends Activity {
   logo.setImageResource(getResources().getIdentifier("etch","drawable",getPackageName()));
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(32),dp(32));lp.rightMargin=dp(8);header.addView(logo,lp);
   TextView title=new TextView(this);title.setText("Dragon Etch");title.setTextSize(22);title.setMaxLines(1);title.setAutoSizeTextTypeUniformWithConfiguration(13,22,1,android.util.TypedValue.COMPLEX_UNIT_SP);title.setTextColor(cream);title.setTypeface(Typeface.DEFAULT_BOLD);header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
-  TextView badge=new TextView(this);badge.setText("T1 PRO   /   0.14.4-beta1");badge.setTextSize(12);badge.setLetterSpacing(.07f);badge.setTextColor(accent);header.addView(badge);
+  TextView badge=new TextView(this);badge.setText("T1 PRO   /   0.14.4-beta2");badge.setTextSize(12);badge.setLetterSpacing(.07f);badge.setTextColor(accent);header.addView(badge);
   log=label("Ready to design   ·   55 × 55 mm",13);log.setPadding(dp(16),dp(4),dp(16),dp(6));log.setMaxLines(3);log.setTextIsSelectable(true);
   warning=button("SD status unknown · Check machine · Recovery",()->select(3));
   skin(warning,0xffa63226,Color.WHITE);warning.setVisibility(pending().isEmpty()?8:0);
@@ -288,13 +289,13 @@ public class Main extends Activity {
  button("Return to home position · 0, 0",()->{if(!positioned){x=y=0;}request(-x,-y,4);});
  litFrame=new CheckBox(this);litFrame.setText("Visible laser framing · one pass");litFrame.setMinHeight(dp(48));
  litFrame.setSaveEnabled(false);litFrame.setButtonTintList(android.content.res.ColorStateList.valueOf(accent));
- litFrame.setVisibility(View.GONE);
+ controls.addView(litFrame);
  LinearLayout moveControls=controls;
  frameSettings=column();controls.addView(frameSettings);controls=frameSettings;
  TextView powerLabel=label("Framing power",15);
  frameLevel=new Spinner(this);frameLevel.setMinimumHeight(dp(48));frameLevel.setSaveEnabled(false);
  frameLevel.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,
-   new String[]{"Choose power","0.1%","0.2%","0.3%","0.4%","0.5%","0.6%","0.7%","0.8%","0.9%","1.0%"}));
+   frameChoices()));
  controls.addView(frameLevel);
  label("Experimental · uses the engraving laser. Even low output can injure eyes or mark material. Keep the enclosure closed and use suitable laser protection.",14);
  controls=moveControls;frameSettings.setVisibility(8);
@@ -306,7 +307,7 @@ public class Main extends Activity {
   if(on){
    int index=module.getSelectedItemPosition();
    powerLabel.setText("Framing power · "+module.getSelectedItem()+" selected in Passes");
-   frameLevel.setSelection(getSharedPreferences("frame",0).getInt("module"+index,0));
+   int saved=getSharedPreferences("framePermille",0).getInt("module"+index,0);frameLevel.setSelection(saved>=5&&saved<=30?saved-4:0);
   }
  });
  skin(button("Review engraving",this::review),0xffa33323,Color.WHITE);
@@ -547,8 +548,8 @@ public class Main extends Activity {
  description="Move to X "+Engine.f(x+dx)+"   Y "+Engine.f(y+dy)+" mm.";
  }
  if(kind==5&&litFrame.isShown()&&litFrame.isChecked()){
-  final int power=frameLevel.getSelectedItemPosition(),index=module.getSelectedItemPosition();
-  if(power<1||power>10||index<0){log.setText("Choose framing power first");return;}
+  final int power=frameLevel.getSelectedItemPosition()+4,index=module.getSelectedItemPosition();
+  if(power<5||power>30||index<0){log.setText("Choose framing power first");return;}
   final String detail=module.getSelectedItem()+" · "+frameLevel.getSelectedItem()+" · one circuit";
   disarmFrame();framed=null;
   final int epoch=frameEpoch;
@@ -558,7 +559,7 @@ public class Main extends Activity {
     if(epoch!=frameEpoch||index!=module.getSelectedItemPosition()||busy||!positioned||page!=2){
      log.setText("Frame cancelled · check position");return;
     }
-    getSharedPreferences("frame",0).edit().putInt("module"+index,power).apply();
+    getSharedPreferences("framePermille",0).edit().putInt("module"+index,power).apply();
     execute(false,points,null,false,false,power);
    }).show();return;
  }
@@ -772,7 +773,7 @@ public class Main extends Activity {
  result=run.play(cycle,s,x,y,updates(cycle));
  updates(cycle).record("");
  }else if(light>0){
-  throw new IOException("Visible framing is disabled in the public beta");
+  result=cycle.visible(s,x,y,points,light);
  }else result=trial?new SdTrial(wifi.getSocketFactory()).run(s):card?Card.inspect(s,wifi.getSocketFactory()):motion?(positioned?cycle.move(s,x,y,points):cycle.homeThenMove(s,points)):home?cycle.run(s):Report.collect(s);
  if(home)cycle.position(result,0,0);
  if(travel)result="Verified\n"+result;}

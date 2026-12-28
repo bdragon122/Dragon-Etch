@@ -1,0 +1,21 @@
+name: Publish Dragon Etch beta 2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/beta2.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'bdragon122/Dragon-Etch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create v0.14.4-beta2 DragonEtch-0.14.4-beta2.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Dragon Etch 0.14.4 Public Beta 2" --notes-file ../RELEASE.md
