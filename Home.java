@@ -2,11 +2,13 @@ package uk.kes.etch;
 import java.io.*;
 import java.net.*;
 import java.util.*;
+/** Handles homing and command acknowledgements. Motion adds checks for the current work coordinates. */
 class Home {
  volatile boolean cancelled,armed;
  volatile Socket socket;
  synchronized void cancel(){
  cancelled=true;
+ // Byte 24 is GRBL soft reset. A failed connection can prevent delivery, so cancellation cannot prove a stop.
  if(armed) new Thread(()->{try{socket.getOutputStream().write(24);}catch(Exception ignored){}}).start();
  }
  static void verify(String report)throws IOException{

@@ -2,6 +2,7 @@ package uk.kes.etch;
 import android.graphics.*;
 import java.io.*;
 import com.caverock.androidsvg.SVG;
+/** Renders SVG into a bitmap so photos and SVG artwork share the same tracing pipeline. */
 class Artwork{
  static Bitmap svg(InputStream input)throws Exception{
  ByteArrayOutputStream bytes=new ByteArrayOutputStream();

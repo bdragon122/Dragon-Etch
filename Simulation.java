@@ -1,5 +1,6 @@
 package uk.kes.etch;
 import java.util.*;
+/** Interprets the subset of G-code emitted by Engine. Times exclude homing and file transfer. */
 final class Simulation implements Engine.Sink {
  float[] x=new float[1024],y=new float[1024],seconds=new float[1024];
  int[] power=new int[1024];

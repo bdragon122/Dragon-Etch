@@ -1,5 +1,6 @@
 package uk.kes.etch;
 import java.util.regex.*;
+/** Represents a timed work-position sample for the preview. Motion verifies position separately. */
 final class Head {
  interface Listener {void sample(Head value);}
  static final long STALE_MS=1500;

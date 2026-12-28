@@ -1,4 +1,5 @@
 package uk.kes.etch;
+/** Computes preview and control sizes in dp. Main converts the result to screen pixels. */
 final class LayoutPlan {
  final boolean split;
  final int preview,margin,gap;

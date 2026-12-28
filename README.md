@@ -37,6 +37,10 @@ I'm doing this as a hobby, so I really appreciate anyone willing to give it a go
 
 This is still in development, so start with the offline preview before trying a job on the machine. Follow the engraver manufacturer's safety instructions, use suitable eye protection, enclosure and extraction, and never leave a running laser unattended. Keep the physical power cutoff within reach; don't rely on a wireless stop button alone.
 
+## Reading the code
+
+[Start here](CONTRIBUTING.md) to follow an engraving from import to playback, run the tests or work on a feature.
+
 ## Licence
 
 Dragon Etch is being released under the [GNU GPL v3](LICENSE). You're welcome to use it, learn from it and share your improvements under the terms of the licence.

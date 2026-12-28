@@ -9,6 +9,7 @@ import android.content.*;
 import java.io.*;
 import java.net.Socket;
 
+/** Hosts the Android tabs and coordinates artwork, confirmation dialogs and machine sessions. */
 public class Main extends Activity {
  LinearLayout root,controls;
  TextView log,info; EditText size,port,rs,rp,vs,vp,minimum;
@@ -55,6 +56,7 @@ public class Main extends Activity {
   controls=pages[index]=column();controls.setPadding(dp(14),dp(10),dp(14),dp(16));controls.setBackground(tile(panel,18));deck.addView(controls);
   label(name,19);
  }
+ // Position zero is a prompt. Positions 1 through 26 map to S5 through S30 at $30=1000.
  static String[] frameChoices(){String[] options=new String[27];options[0]="Choose power";for(int i=5;i<=30;i++)options[i-4]=(i/10)+"."+(i%10)+"%";return options;}
  CheckBox litFrame;
  Button frameButton;
@@ -426,6 +428,7 @@ public class Main extends Activity {
  }
  for(View v:new View[]{limit,outer,threshold})v.setVisibility(mode()==0?8:0);
  }
+ // A successful frame belongs to this bitmap, size and port. Clear it on edits or movement.
  Bitmap framed;int framedSize,framedPort;
  void simulate(){
  if(busy||!pending().isEmpty()){log.setText("Check the current job first");return;}
@@ -552,6 +555,7 @@ public class Main extends Activity {
   if(power<5||power>30||index<0){log.setText("Choose framing power first");return;}
   final String detail=module.getSelectedItem()+" · "+frameLevel.getSelectedItem()+" · one circuit";
   disarmFrame();framed=null;
+  // A dialog can outlive the state it describes. Disarming again invalidates its confirmation.
   final int epoch=frameEpoch;
   new AlertDialog.Builder(this).setTitle("Fire engraving laser for framing?")
    .setMessage(detail+"\n"+description+"\nCheck the fitted module, protection, extraction and closed enclosure. The beam may mark or ignite material. Stay at the physical cutoff. Wi-Fi stop can fail.")
@@ -636,6 +640,7 @@ public class Main extends Activity {
   int dark=(255-(299*Color.red(c)+587*Color.green(c)+114*Color.blue(c))/1000)*Color.alpha(c)/255;
   a[j]=chosen==0?Math.round(dark/17f)*17:Photo.darkness(c);
  }
+ // Darkness stops at 255. Threshold 256 skips contour creation for image-only jobs.
  e=new Engine(w,h,a,mode()==0?256:threshold.getProgress()+1,mm,outer.isChecked(),spacing(),inset());
  if(mode()!=1&&strip==null&&filter()!=0){
   int[] raster=Photo.process(a,w,filter(),bright.getProgress()-50,contrast.getProgress()+25,gamma.getProgress()+50,sharp.isChecked(),cut.getProgress()+1);
@@ -699,6 +704,7 @@ public class Main extends Activity {
  }}
  };}
  void reconnect(){reconnect(false);}
+ // Observe the saved job without issuing another playback command.
  void reconnect(boolean resolving){
  if(busy)return;
  String file=pending();if(file.isEmpty()){log.setText("No pending SD job");return;}

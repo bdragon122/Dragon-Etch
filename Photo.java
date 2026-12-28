@@ -1,5 +1,6 @@
 package uk.kes.etch;
 
+/** Converts source pixels into darkness samples. Power mapping happens later as Engine emits moves. */
 final class Photo {
  static int[] fit(int width,int height,int mm){
   if(width<=0||height<=0||mm<1||mm>51)throw new IllegalArgumentException("Choose 1–51 mm");
@@ -15,6 +16,7 @@ final class Photo {
 
  static int power(int dark,int peak,int floor){
   if(floor<0||floor>=peak)throw new IllegalArgumentException("Minimum must be below black power");
+  // Keep blank pixels off even when a material needs a minimum power for the lightest mark.
   if(dark==0)return 0;
   if(floor==0)return power(dark,peak);
   return floor+((dark-1)*(peak-floor)+127)/254;

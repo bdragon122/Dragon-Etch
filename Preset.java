@@ -1,5 +1,6 @@
 package uk.kes.etch;
 
+/** Stores a material profile. A zero speed and power pair represents an unused pass. */
 final class Preset {
  final String context;
  final int imageSpeed,black,minimum,outlineSpeed,outline;

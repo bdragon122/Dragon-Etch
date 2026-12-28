@@ -6,6 +6,7 @@ import android.widget.*;
 import android.os.*;
 import java.util.Locale;
 
+/** Animates the offline simulation. Its cursor represents planned motion, independent of Head. */
 final class SimulatorView extends View {
  final Paint pen=new Paint(Paint.ANTI_ALIAS_FLAG);
  final Bitmap trace=Bitmap.createBitmap(1100,1100,Bitmap.Config.ARGB_8888);

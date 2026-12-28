@@ -5,6 +5,7 @@ import java.util.*;
 import javax.net.SocketFactory;
 import java.nio.charset.StandardCharsets;
 
+/** Tests upload and playback with a laser-off dwell file. SdJob reuses the HTTP helpers. */
 class SdTrial {
  final SocketFactory wifi;
  final String file="DE"+UUID.randomUUID().toString().substring(0,6).toUpperCase(Locale.ROOT)+".NC";

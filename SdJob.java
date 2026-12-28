@@ -3,6 +3,7 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 import javax.net.SocketFactory;
+/** Generates and verifies the SD file, requests playback once and monitors the named job. */
 class SdJob extends SdTrial{
  interface Ui {void update(String text);void record(String file)throws IOException;}
  final Burn job;
@@ -17,6 +18,7 @@ class SdJob extends SdTrial{
  }
  void generate(Home h)throws Exception{
  StringBuilder b=new StringBuilder("M5 S0\nG4 P1\n");
+ // Burn stores whole percentages. Convert once to the controller scale, as Simulation does.
  job.e.job(job.mode,job.rs,job.rp*10,job.vs,job.vp*10,line->{
  if(h.cancelled)throw new IOException("Cancelled before playback");
  b.append(line).append('\n');
@@ -39,6 +41,7 @@ class SdJob extends SdTrial{
  if(h.cancelled)throw new IOException("Cancelled before start");
  synchronized(h){
  if(h.cancelled)throw new IOException("Cancelled before start");
+ // Persist before sending Run. A lost reply can leave the machine engraving while the phone reconnects.
  ui.record(file);
  h.armed=true;started=true;h.last="SD playback requested";
  s.getOutputStream().write(("$SD/Run=/"+file+"\n").getBytes("US-ASCII"));
@@ -73,6 +76,7 @@ class SdJob extends SdTrial{
    if(percent>100||percent<previous)throw new IOException("Unexpected SD progress\n"+state);
    if(state.startsWith("<Run|"))seen=true;
    else if(idleOff(state)){
+    // The T1 Pro can report Idle throughout an SD dwell. Rising progress for this file proves playback.
     if(previous>=0&&percent>previous)seen=true;
    }else throw new IOException("Check SD controller state\n"+state);
    previous=percent;

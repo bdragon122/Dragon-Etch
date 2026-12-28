@@ -1,6 +1,7 @@
 package uk.kes.etch;
 import java.io.*;
 import java.net.*;
+/** Collects controller state and settings for diagnostics and preflight checks. */
 class Report {
  static String collect(Socket socket)throws IOException{
  socket.setSoTimeout(8000);

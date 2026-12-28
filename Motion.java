@@ -1,6 +1,7 @@
 package uk.kes.etch;
 import java.io.*;
 import java.net.*;
+/** Checks session offsets, travel limits and reported endpoints for moves and frames. */
 class Motion extends Home {
  Head.Listener tracking;
  void track(String state){if(tracking!=null)tracking.sample(Head.parse(state));}
@@ -31,6 +32,7 @@ class Motion extends Home {
   return g;
  }
  void position(String r,double x,double y)throws IOException{
+  // Each machine may have its own G54. A changed offset makes the previously checked origin unreliable.
   if(!coordinates(r).equals(offset))throw new IOException("G54 changed or unverified. Home X/Y again.");
   String state=unique(r,"<");
   if(!state.startsWith("<Idle|")||state.indexOf("|WPos:")!=state.lastIndexOf("|WPos:"))
@@ -78,6 +80,7 @@ class Motion extends Home {
   if(level<5||level>30||points.length!=5)throw new IOException("Invalid visible frame");
   double w=points[1][0]-points[0][0],h=points[2][1]-points[1][1];
   if(!(w>=.099&&h>=.099&&w<=51.00001&&h<=51.00001))throw new IOException("Invalid frame size");
+  // Rebuild the rectangle before allowing laser output. Never accept arbitrary waypoints here.
   double[][] expected=frame(w,h);
   for(int i=0;i<5;i++)for(int j=0;j<2;j++)
    if(!(Math.abs(expected[i][j]-points[i][j])<.0001))throw new IOException("Invalid frame path");
@@ -99,6 +102,7 @@ class Motion extends Home {
  s.setSoTimeout(25000);
  armed=true;
  String target=" X"+Engine.f(p[0])+" Y"+Engine.f(p[1]);
+ // Leg one positions the head with the beam off. Each subsequent edge gets its own M4 and M5.
  if(level>0&&leg>1){
   send("M4 S0");
   send("G1"+target+" F1000 S"+level);

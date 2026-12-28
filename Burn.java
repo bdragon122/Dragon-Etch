@@ -1,6 +1,7 @@
 package uk.kes.etch;
 import java.io.*;
 import java.net.*;
+/** Validates the selected passes. rs/rp are raster speed and power, vs/vp are vector speed and power. */
 class Burn {
  final Engine e;final int mode,rs,rp,vs,vp;
  int lines;

@@ -2,6 +2,7 @@ package uk.kes.etch;
 import java.io.*;
 import java.net.*;
 import javax.net.SocketFactory;
+/** Inspects SD support without uploading a job. */
 class Card {
  static String inspect(Socket s,SocketFactory wifi)throws IOException{
  StringBuilder b=new StringBuilder("Dragon Etch 0.14.4-beta2 · SD check\n");

@@ -1,5 +1,6 @@
 package uk.kes.etch;
 import java.util.*;
+/** Builds contours and emits the same engraving moves for simulation and SD playback. */
 class Engine {
  final int w,h; final int[] ink; final double step;
  final ArrayList<int[]> paths=new ArrayList<>();
@@ -11,6 +12,7 @@ class Engine {
  if(radius<0||radius>5||spacing<0)throw new IllegalArgumentException("Invalid shading settings");
  hatch=spacing;inset=radius;
  w=width; h=height; ink=pixels; step=mm/Math.max(w,h);
+ // Pad the mask with one clear pixel so even a solid image has an exterior to flood from.
  int stride=w+2,n=stride*(h+2);
  boolean[] solid=new boolean[n];
  for(int i=0;i<w*h;i++) solid[(i/w+1)*stride+i%w+1]=ink[i]>=threshold;
@@ -25,6 +27,8 @@ class Engine {
     if(dx*dx+dy*dy<=radius*radius&&!original[index+dy*stride+dx]){solid[index]=false;break disk;}
   }
  }
+ // Only background connected to the border counts as outside. Filling enclosed holes
+ // here suppresses inner contours without changing the raster samples in ink.
  if(outer){
  boolean[] seen=new boolean[n]; int[] queue=new int[n]; seen[0]=true; int end=1;
  int[] offsets={1,-1,stride,-stride};
@@ -34,6 +38,8 @@ class Engine {
  }
  for(int i=0;i<n;i++)solid[i]=!seen[i];
  }
+ // Store edge midpoints on a doubled grid to represent half pixels with integers.
+ // A, B, C, D run clockwise from top left. Each next entry links to the next edge of a contour.
  int[] next=new int[(2*w+2)*(2*h+2)]; Arrays.fill(next,-1);
  int s=2*w+2;
  for(int y=0;y<=h;y++)for(int x=0;x<=w;x++){
@@ -53,6 +59,7 @@ class Engine {
  tmp[len++]=i;paths.add(Arrays.copyOf(tmp,len));
  }
  }
+ // Centre the grid on the 55 mm bed. Image rows increase downwards, machine Y increases upwards.
  double X(int p){return (55-w*step+p%(2*w+2)*step)/2;}
  double Y(int p){return (55+h*step-p/(2*w+2)*step)/2;}
  static String f(double d){return Double.toString(Math.round(d*1000)/1000.0);}
@@ -92,12 +99,15 @@ class Engine {
   return false;
  }
  interface Sink{void send(String line)throws Exception;}
+ // 0 = image, 1 = vector, 2 = both. Multi finishes the fill before tracing any outlines.
  void job(int mode,int speed,int power,int vs,int vp,Sink out)throws Exception{
  out.send("M5");out.send("G21 G90 G94 G54");out.send("M4 S0");
  if(mode!=1&&hatch>0)shade(speed,power,out);
  else if(mode!=1){
  int dir=1;
  for(int y=0;y<h;y++){
+ // Defer travel over white until another mark needs it. This skips both margins
+ // and keeps empty rows from reversing the scan direction.
  boolean started=false;int gap=-1;
  for(int a=0;a<w;){
  int x=dir==1?a:w-1-a,v=ink[y*w+x],b=a+1;
