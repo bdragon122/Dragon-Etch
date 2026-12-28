@@ -17,7 +17,17 @@ The main focus for now is the T1 Pro with the 0.5W and 1.6W modules. Other machi
 
 ## Getting hold of it
 
-I'm getting the first public beta ready. The APK and corresponding source code will be posted here once they're ready. Check the [Releases](https://github.com/bdragon122/Dragon-Etch/releases) section for downloads. There isn't a public APK here just yet.
+[Download Dragon Etch 0.14.4 beta 1 for Android](downloads/DragonEtch-0.14.4-beta1.apk?raw=true) · [Installation and first use](INSTALL.md) · [Release notes](RELEASE.md)
+
+I've tested the Guard version on my own T1 Pro with the 1.6 W module. I'm hoping other owners can help test compatibility. The public beta keeps the laser off during framing. I haven't tested the 0.5 W module or every firmware version.
+
+![Design with the Sleeping Dragon Leather logo](screenshots/01-Design.jpg)
+
+[Photo](screenshots/02-Photo.jpg) · [Passes](screenshots/03-Passes.jpg) · [Move](screenshots/04-Move.jpg) · [Device](screenshots/05-Device.jpg)
+
+Screenshots are from the earlier 0.14.0 foldable layout. Home confirmation and job recovery have changed since then.
+
+[Build from source](BUILD.md) · [Privacy](PRIVACY.md)
 
 ## Helping out
 
@@ -34,3 +44,4 @@ Dragon Etch is being released under the [GNU GPL v3](LICENSE). You're welcome to
 Thanks for taking an interest in my little project!
 
 Daniel
+

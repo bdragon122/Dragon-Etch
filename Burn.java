@@ -1,0 +1,23 @@
+package uk.kes.etch;
+import java.io.*;
+import java.net.*;
+class Burn {
+ final Engine e;final int mode,rs,rp,vs,vp;
+ int lines;
+ Burn(Engine engine,int m,int a,int b,int c,int d)throws IOException{
+ e=engine;mode=m;rs=a;rp=b;vs=c;vp=d;
+ if(m<0||m>2||e.w>510||e.h>510||!Double.isFinite(e.step)||Math.max(e.w,e.h)*e.step>51.000001||(Math.abs(e.step-.1)>1e-8&&!(m==0&&Math.abs(e.step-.2)<1e-8)))throw new IOException("Invalid job geometry");
+ if(m!=1){validate(a,b);if(!e.hasShade())throw new IOException("No hatch marks. Reduce spacing or turn off crosshatch.");}
+ if(m!=0){validate(c,d);if(e.paths.isEmpty())throw new IOException("No vector outline. Reduce inset or threshold.");}
+ boolean ink=false;for(int i:e.ink)if(i>0)ink=true;
+ if(!ink)throw new IOException("Empty artwork");
+ }
+ static void validate(int speed,int power)throws IOException{
+ if(speed<1||speed>1000||power<1||power>100)throw new IOException("Check speed and power");
+ }
+ static double[] coords(String r)throws IOException{
+ int k=r.indexOf("|WPos:");if(k<0)throw new IOException("Work position missing");
+ String[] v=r.substring(k+6).split(",");
+ return new double[]{Double.parseDouble(v[0]),Double.parseDouble(v[1])};
+ }
+}

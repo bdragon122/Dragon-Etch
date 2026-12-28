@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="uk.kes.dragonetch" android:versionCode="23" android:versionName="0.14.4-beta1">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<application android:icon="@drawable/etch" android:label="Dragon Etch" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
+<activity android:name="uk.kes.etch.Main" android:exported="true" android:resizeableActivity="true" android:windowSoftInputMode="adjustResize" android:configChanges="screenLayout|density|orientation|screenSize|smallestScreenSize|keyboardHidden">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity></application></manifest>

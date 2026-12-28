@@ -33,3 +33,14 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+*.p12
+*.pem
+*.key
+*.idsig
+*.class
+test/
+diagclasses/
+dex/
+sdk/
+

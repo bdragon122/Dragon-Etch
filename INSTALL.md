@@ -1,0 +1,24 @@
+# Install Dragon Etch on Android
+
+This is a hobby project for the Hanboost T1 Pro. Use Android 8 or later. Start with the offline tools. The controller profile is deliberately restrictive and may refuse your particular machine. Do not change your firmware settings to get past a failed check.
+
+1. Finish any current job and check that the machine has stopped. Never switch versions to get around an unresolved SD job. Each app has its own pending record.
+2. Download DragonEtch-0.14.4-beta1.apk from this repository. If you check hashes, compare the APK SHA-256 with [SHA256SUMS](downloads/SHA256SUMS).
+3. Open the APK. If Android asks, allow installation from the app you used to open it, then revoke that permission after installation. Leave Play Protect on. Stop if Android reports a security or signature problem.
+4. Open Dragon Etch, import your own image or sample.svg and try Passes → Simulate job offline. Select the correct module manually. Speeds and powers are material-specific. No preset certifies a setting as safe.
+
+## Before connecting
+
+Only use a suitable enclosure, extraction, wavelength-appropriate protection and compatible material. Follow the manufacturer's instructions. Stay at the machine with the physical cutoff accessible. Wireless stop can fail. An SD job can keep running without the phone.
+
+Join the T1 Pro Wi-Fi. Open Device and read the machine report. Check settings and clear the work area. Use Home X/Y and confirm bottom-left only after checking the physical position. If home, direction or travel looks wrong, stop. Check laser-off framing and the SD test before considering engraving. Frame again after changes. The app homes again before engraving.
+
+If a job disconnects, check the actual machine first. Device → Reconnect to SD job checks status without starting another job. Idle alone does not prove completion. Do not clear app data, reinstall, retry or start another job while the outcome is unknown. Only use reset recovery after physically confirming the same machine stopped and was power cycled. Re-home afterwards.
+
+## Updates
+
+The public package is uk.kes.dragonetch. It installs separately from Guard and Alpha. It cannot read their jobs or presets. Future public updates should install over this edition with the same signing key. Do not uninstall to resolve a mismatch. Report it.
+
+Signing certificate SHA-256
+
+    ab15f9312cdbe48e8b3f9ec46302a155a982c500d9413e40d357e3dd68b6825a

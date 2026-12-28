@@ -1,0 +1,1 @@
+AndroidSVG 1.4 by Paul LeBeau, Apache License 2.0
