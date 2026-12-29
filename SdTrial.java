@@ -39,7 +39,7 @@ class SdTrial {
  if(report.contains("|SD:"))throw new IOException("SD busy");
  }
  String run(Socket s){
- StringBuilder b=new StringBuilder("Dragon Etch 0.14.4-beta2 · SD trial\n"+file+" · "+data.length()+" bytes\n");
+ StringBuilder b=new StringBuilder("Dragon Etch 0.15.0-rc3 · SD trial\n"+file+" · "+data.length()+" bytes\n");
  String phase="Idle check";
  try{
  idle(s);

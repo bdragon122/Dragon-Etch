@@ -7,6 +7,7 @@ class Burn {
  int lines;
  Burn(Engine engine,int m,int a,int b,int c,int d)throws IOException{
  e=engine;mode=m;rs=a;rp=b;vs=c;vp=d;
+ if(!(e.left>=1.999999&&e.bottom>=1.999999&&e.left+e.w*e.step<=53.000001&&e.bottom+e.h*e.step<=53.000001))throw new IOException("Artwork outside bed");
  if(m<0||m>2||e.w>510||e.h>510||!Double.isFinite(e.step)||Math.max(e.w,e.h)*e.step>51.000001||(Math.abs(e.step-.1)>1e-8&&!(m==0&&Math.abs(e.step-.2)<1e-8)))throw new IOException("Invalid job geometry");
  if(m!=1){validate(a,b);if(!e.hasShade())throw new IOException("No hatch marks. Reduce spacing or turn off crosshatch.");}
  if(m!=0){validate(c,d);if(e.paths.isEmpty())throw new IOException("No vector outline. Reduce inset or threshold.");}

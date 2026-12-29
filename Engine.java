@@ -2,6 +2,7 @@ package uk.kes.etch;
 import java.util.*;
 /** Builds contours and emits the same engraving moves for simulation and SD playback. */
 class Engine {
+ final double left,bottom;
  final int w,h; final int[] ink; final double step;
  final ArrayList<int[]> paths=new ArrayList<>();
  // Coordinates in half pixels. Link edge midpoints, keeping diagonal islands separate.
@@ -9,9 +10,15 @@ class Engine {
  this(width,height,pixels,threshold,mm,outer,0,0);
  }
  Engine(int width,int height,int[] pixels,int threshold,double mm,boolean outer,int spacing,int radius){
+ this(width,height,pixels,threshold,mm,outer,spacing,radius,null);
+ }
+ Engine(int width,int height,int[] pixels,int threshold,double mm,boolean outer,int spacing,int radius,Placement place){
  if(radius<0||radius>5||spacing<0)throw new IllegalArgumentException("Invalid shading settings");
  hatch=spacing;inset=radius;
  w=width; h=height; ink=pixels; step=mm/Math.max(w,h);
+ left=place==null?(55-w*step)/2:place.x;
+ bottom=place==null?(55-h*step)/2:place.y;
+ if(place!=null&&(Math.abs(w*step-place.w)>.00001||Math.abs(h*step-place.h)>.00001))throw new IllegalArgumentException("Grid mismatch");
  // Pad the mask with one clear pixel so even a solid image has an exterior to flood from.
  int stride=w+2,n=stride*(h+2);
  boolean[] solid=new boolean[n];
@@ -59,9 +66,9 @@ class Engine {
  tmp[len++]=i;paths.add(Arrays.copyOf(tmp,len));
  }
  }
- // Centre the grid on the 55 mm bed. Image rows increase downwards, machine Y increases upwards.
- double X(int p){return (55-w*step+p%(2*w+2)*step)/2;}
- double Y(int p){return (55+h*step-p/(2*w+2)*step)/2;}
+ // Image rows increase downwards, machine Y increases upwards.
+ double X(int p){return left+(p%(2*w+2)*step)/2;}
+ double Y(int p){return bottom+h*step-(p/(2*w+2)*step)/2;}
  static String f(double d){return Double.toString(Math.round(d*1000)/1000.0);}
  String xy(int p){return " X"+f(X(p))+" Y"+f(Y(p));}
  final int hatch,inset;

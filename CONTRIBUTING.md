@@ -12,7 +12,7 @@ You can explore the Android app's engraving logic without connecting a laser. St
 
 ## Three details worth knowing
 
-- **Coordinates.** The preview uses a 55 mm square. The maximum artwork side is 51 mm. A centred 35 mm square therefore spans 10 to 45 mm on both axes. The top row corresponds to high machine Y. See [Head.java](Head.java) for the reverse conversion.
+- **Coordinates.** [Grip.java](Grip.java) handles rotation and resizing in preview coordinates. Its frame method converts to [Placement.java](Placement.java) bed coordinates. See GripTest, PlacementTest and PreflightTest for regression cases. The preview uses a 55 mm square. The maximum artwork side is 51 mm. A centred 35 mm square therefore spans 10 to 45 mm on both axes. The top row corresponds to high machine Y. See [Head.java](Head.java) for the reverse conversion.
 - **Power.** A raster darkness of 255 means black. The chosen black power sets its output. With the expected controller scale of 1000, 70% becomes S700. Visible framing has a separate control where 1% already maps to S10. Multiplying it by ten again would request 10%.
 - **Playback.** A T1 Pro can report Idle while the SD percentage advances. A single sample can also be stale. Read `Playback.observe` alongside [SdIdleTest.java](SdIdleTest.java) before changing how the app decides that a job has started or ended.
 

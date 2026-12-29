@@ -12,8 +12,8 @@ import java.net.Socket;
 /** Hosts the Android tabs and coordinates artwork, confirmation dialogs and machine sessions. */
 public class Main extends Activity {
  LinearLayout root,controls;
- TextView log,info; EditText size,port,rs,rp,vs,vp,minimum;
- Button sample;Bitmap original,strip;String originalSize;TextView levels;CheckBox outer;SeekBar threshold;
+ TextView log,info; EditText port,rs,rp,vs,vp,minimum;
+ Button sample;Bitmap original,strip;TextView levels;CheckBox outer;SeekBar threshold;
  RadioGroup modes;View bed;Bitmap source,preview;Engine e;
  boolean busy;
 
@@ -157,7 +157,7 @@ public class Main extends Activity {
   logo.setImageResource(getResources().getIdentifier("etch","drawable",getPackageName()));
   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(32),dp(32));lp.rightMargin=dp(8);header.addView(logo,lp);
   TextView title=new TextView(this);title.setText("Dragon Etch");title.setTextSize(22);title.setMaxLines(1);title.setAutoSizeTextTypeUniformWithConfiguration(13,22,1,android.util.TypedValue.COMPLEX_UNIT_SP);title.setTextColor(cream);title.setTypeface(Typeface.DEFAULT_BOLD);header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
-  TextView badge=new TextView(this);badge.setText("T1 PRO   /   0.14.4-beta2");badge.setTextSize(12);badge.setLetterSpacing(.07f);badge.setTextColor(accent);header.addView(badge);
+  TextView badge=new TextView(this);badge.setText("T1 PRO   /   0.15.0-rc3");badge.setTextSize(12);badge.setLetterSpacing(.07f);badge.setTextColor(accent);header.addView(badge);
   log=label("Ready to design   ·   55 × 55 mm",13);log.setPadding(dp(16),dp(4),dp(16),dp(6));log.setMaxLines(3);log.setTextIsSelectable(true);
   warning=button("SD status unknown · Check machine · Recovery",()->select(3));
   skin(warning,0xffa63226,Color.WHITE);warning.setVisibility(pending().isEmpty()?8:0);
@@ -179,7 +179,7 @@ public class Main extends Activity {
   root.addOnLayoutChangeListener((v,a,b,c,d,f,g,h,i)->{if(c-a!=h-f||d-b!=i-g)root.post(this::arrange);});
  }
  int num(EditText a,int lo,int hi){try{int v=Integer.parseInt(a.getText().toString());if(v>=lo&&v<=hi)return v;}catch(Exception ignored){}
- if(a==minimum||a==rs||a==rp||a==vs||a==vp)select(1);else if(a==size)select(0);else if(a==port)select(3);a.requestFocus();a.setError(lo+" to "+hi);throw new IllegalArgumentException("Check highlighted setting");}
+ if(a==minimum||a==rs||a==rp||a==vs||a==vp)select(1);else if(a==port)select(3);a.requestFocus();a.setError(lo+" to "+hi);throw new IllegalArgumentException("Check highlighted setting");}
  int mode(){return modes.getCheckedRadioButtonId()-10;}
  public void onCreate(Bundle b){
  super.onCreate(b);setup();
@@ -192,12 +192,15 @@ public class Main extends Activity {
  for(int n=0;n<3;n++){float mid=21+n*2.1f;Path layer=new Path();layer.moveTo(22,mid);layer.lineTo(27.5f,mid-2.6f);layer.lineTo(33,mid);layer.lineTo(27.5f,mid+2.6f);layer.close();c.drawPath(layer,p);}
  p.setStyle(Paint.Style.FILL);p.setTextSize(2.65f);p.setTypeface(Typeface.DEFAULT_BOLD);c.drawText("Import artwork",27.5f,33,p);
  p.setTextSize(2);p.setTypeface(Typeface.DEFAULT);c.drawText("PNG   /   JPEG   /   SVG",27.5f,37,p);mark(c,scale);return;}
+ c.save();
+ if(drag!=null){renderArt(c,source,drag);handles(c,drag,scale);c.restore();mark(c,scale);return;}
  float x=(float)e.X(0),y=55-(float)e.Y(0);
- if(mode()!=1)c.drawBitmap(preview,null,new RectF(x,y,55-x,55-y),new Paint(Paint.FILTER_BITMAP_FLAG));
+ RectF rect=new RectF(x,y,x+(float)(e.w*e.step),y+(float)(e.h*e.step));
+ if(mode()!=1)c.drawBitmap(preview,null,rect,new Paint(Paint.FILTER_BITMAP_FLAG));
  if(mode()!=0){p.setColor(0xffe34a19);p.setStrokeWidth(.19f);p.setStyle(Paint.Style.STROKE);p.setAntiAlias(true);
- if(cached!=e){cached=e;Path q=outline=new Path();for(int[] a:e.paths){q.moveTo((float)e.X(a[0]),55-(float)e.Y(a[0]));for(int j=1;j<a.length;j++)q.lineTo((float)e.X(a[j]),55-(float)e.Y(a[j]));}}c.drawPath(outline,p);}mark(c,scale);
+ if(cached!=e){cached=e;Path q=outline=new Path();for(int[] a:e.paths){q.moveTo((float)e.X(a[0]),55-(float)e.Y(a[0]));for(int j=1;j<a.length;j++)q.lineTo((float)e.X(a[j]),55-(float)e.Y(a[j]));}}c.drawPath(outline,p);}if(page==0&&strip==null&&art!=null)handles(c,art,scale);c.restore();mark(c,scale);
  }};
- bed.setOnClickListener(v->{if(source==null&&!busy)pick();});
+ bed.setOnTouchListener(this::dragDesign);bed.setOnClickListener(v->{if(source==null&&!busy)pick();});
  controls.addView(bed,-1,dp(260));bed.setContentDescription("Engraving preview with a 5 millimetre grid");
  readout=label("Head position unavailable",14);
  info=label("5 mm grid   ·   Orange marks the outline",13);
@@ -210,7 +213,7 @@ public class Main extends Activity {
  android.graphics.drawable.StateListDrawable state=new android.graphics.drawable.StateListDrawable();
  state.addState(new int[]{android.R.attr.state_checked},tile(teal,12));state.addState(new int[]{},tile(ink,12));r.setBackground(state);
  r.setTextColor(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_checked},{}},new int[]{ink,cream}));r.setId(i++);modes.addView(r,new RadioGroup.LayoutParams(0,-2,1));}modes.check(12);
- size=field("Longest side · mm","35");outer=new CheckBox(this);outer.setText("Outside edges only");outer.setMinHeight(dp(48));outer.setButtonTintList(android.content.res.ColorStateList.valueOf(teal));outer.setChecked(true);controls.addView(outer);
+ placementControls();outer=new CheckBox(this);outer.setText("Outside edges only");outer.setMinHeight(dp(48));outer.setButtonTintList(android.content.res.ColorStateList.valueOf(teal));outer.setChecked(true);controls.addView(outer);
  limit=label("Trace threshold   ·   128",14);threshold=new SeekBar(this);threshold.setMinimumHeight(dp(48));threshold.setThumbTintList(android.content.res.ColorStateList.valueOf(teal));threshold.setProgressTintList(android.content.res.ColorStateList.valueOf(teal));threshold.setMax(254);threshold.setProgress(127);controls.addView(threshold);
  threshold.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
  public void onProgressChanged(SeekBar s,int v,boolean u){limit.setText("Trace threshold   ·   "+(v+1));}public void onStartTrackingTouch(SeekBar s){}public void onStopTrackingTouch(SeekBar s){if(source!=null)refresh();}});
@@ -225,7 +228,7 @@ public class Main extends Activity {
  gap.setOnSeekBarChangeListener(listener);insetBar.setOnSeekBarChangeListener(listener);
  hatchBox.setOnCheckedChangeListener((v,z)->options());
  label("Hatch spacing controls fill density. Inset can remove fine outlines. Check the orange preview.",13);
- button("Fit to bed · 51 mm",()->{size.setText("51");refresh();});
+ button("Fit to bed · 51 mm",()->{if(editable())setPlace(art.fit());});
  button("Update size & preview",this::refresh);
  button("Next   ·   Set passes",()->select(1));
  section(4,"Photo studio");
@@ -401,12 +404,12 @@ public class Main extends Activity {
   rp.setText("");
   framed=null;
   if(strip==null){
-   original=source;originalSize=size.getText().toString();
+   original=source;priorPlace=place;priorArt=art;
    strip=Bitmap.createBitmap(Photo.strip(),330,20,Bitmap.Config.ARGB_8888);
-   source=strip;size.setText("33");modes.check(10);hatchBox.setChecked(false);
+   source=strip;place=Placement.fit(330,20,33);art=Grip.from(place);modes.check(10);hatchBox.setChecked(false);
    sample.setText("Close strip · restore artwork");
   }else{
-   source=original;original=null;strip=null;size.setText(originalSize);
+   source=original;original=null;strip=null;place=priorPlace;art=priorArt;
    sample.setText("Load 11-step test strip");
   }
   if(source==null){e=null;bed.invalidate();info.setText("Import a photo");}else refresh();
@@ -429,7 +432,7 @@ public class Main extends Activity {
  for(View v:new View[]{limit,outer,threshold})v.setVisibility(mode()==0?8:0);
  }
  // A successful frame belongs to this bitmap, size and port. Clear it on edits or movement.
- Bitmap framed;int framedSize,framedPort;
+ Bitmap framed;int framedPort;
  void simulate(){
  if(busy||!pending().isEmpty()){log.setText("Check the current job first");return;}
  try{
@@ -508,9 +511,9 @@ public class Main extends Activity {
  void review(){
  if(busy)return;
  try{
- if(!positioned||source==null||framed!=source||framedSize!=num(size,1,51)||framedPort!=num(port,1,65535))
+ if(!positioned||source==null||framed!=source||framedPlace!=place||framedPort!=num(port,1,65535))
  throw new IOException("Frame this artwork and size first.");
- prepare();int m=mode();
+ prepare();if(framedPlace!=place||framed==null)throw new IOException("Frame this placement first");int m=mode();
  int a=m==1?0:num(rs,1,1000),b=m==1?0:num(rp,1,100),c=m==0?0:num(vs,1,1000),d=m==0?0:num(vp,1,100);
  applyPower(m,b);
  Burn job=new Burn(e,m,a,b,c,d);
@@ -544,8 +547,8 @@ public class Main extends Activity {
  final double[][] points;
  String description;
  if(kind==5){
- prepare();if(lastSize>51)throw new IOException("Reduce artwork to 51 mm or less");
- points=Motion.frame(e.w*e.step,e.h*e.step);description="Trace the centred "+Engine.f(e.w*e.step)+" × "+Engine.f(e.h*e.step)+" mm rectangle.";
+ prepare();
+ points=Motion.frame(place.x,place.y,place.w,place.h);description="From X "+Engine.f(place.x)+" Y "+Engine.f(place.y)+" mm, trace the "+Engine.f(e.w*e.step)+" × "+Engine.f(e.h*e.step)+" mm rectangle.";
  }else{
  Motion.check(x+dx,y+dy);points=new double[][]{{x+dx,y+dy}};
  description="Move to X "+Engine.f(x+dx)+"   Y "+Engine.f(y+dy)+" mm.";
@@ -605,9 +608,9 @@ public class Main extends Activity {
  final Bitmap decoded=source;
  runOnUiThread(()->{
  if(isFinishing()||isDestroyed())return;
- busy=false;enable(nav,true);enable(controls,true);this.source=decoded;
- if(photoImport&&!svg){size.setText("51");modes.check(10);hatchBox.setChecked(false);}
-  lastMethod=photoImport&&!svg?Math.max(1,filter()):0;method.setSelection(lastMethod);rp.setText("");syncMode();log.setText("Artwork imported");if(svg)log.setText("SVG · visible edges traced at 0.1 mm. Check fine strokes.");
+ busy=false;enable(nav,true);enable(controls,true);this.source=decoded;place=Placement.fit(decoded.getWidth(),decoded.getHeight(),photoImport&&!svg?51:35);art=Grip.from(place);ratioLock.setChecked(true);
+ if(photoImport&&!svg){modes.check(10);hatchBox.setChecked(false);}
+  lastMethod=photoImport&&!svg?Math.max(1,filter()):0;method.setSelection(lastMethod);rp.setText("");syncMode();refresh();log.setText("Artwork imported");if(svg)log.setText("SVG · visible edges traced at 0.1 mm. Check fine strokes.");
 
  });
  }catch(Exception | StackOverflowError | OutOfMemoryError ex){
@@ -620,20 +623,135 @@ public class Main extends Activity {
  }).start();
  }
  void refresh(){try{prepare();}catch(Exception ex){log.setText(ex.getMessage());}}
- int lastSize;
+ Placement place,priorPlace,framedPlace;
+ float touchX,touchY;
+ boolean editable(){
+  if(busy||source==null||strip!=null||place==null||!pending().isEmpty()){
+   log.setText("Import artwork, close the test strip or resolve the current job first");return false;
+  }
+  return true;
+ }
+ void setPlace(Grip next){
+  framed=null;disarmFrame();art=next;refresh();
+ }
+ void row(String[] titles, java.util.function.IntConsumer action){
+  LinearLayout line=new LinearLayout(this);space(line,6);
+  for(int i=0;i<titles.length;i++){
+   final int n=i;Button b=new Button(this);skin(b,0xff293d45,cream);b.setText(titles[i]);
+   b.setOnClickListener(v->{if(editable())action.accept(n);});
+   LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.setMargins(dp(2),0,dp(2),0);line.addView(b,lp);
+  }
+ }
+ CheckBox ratioLock;
+ Grip art,priorArt,drag;
+ int handleX,handleY;
+ boolean rotating,blocked;
+ void placementControls(){
+  row(new String[]{"Flip ↔","Centre","Flip ↕"},n->setPlace(n==1?art.move(27.5,27.5):art.mirror(n==0)));
+  ratioLock=new CheckBox(this);ratioLock.setText("Lock aspect ratio");ratioLock.setChecked(true);
+  ratioLock.setMinHeight(dp(48));controls.addView(ratioLock);
+  label("Drag inside to move. Pull teal handles to resize. Drag the orange handle to rotate. Unlock to stretch.",14);
+ }
+ // Both the live drag and the job raster use the original bitmap and the same transform.
+ void renderArt(Canvas c,Bitmap image,Grip g){
+  c.save();c.translate((float)g.x,(float)g.y);c.rotate(g.angle);
+  c.scale(g.fx?-1:1,g.fy?-1:1);
+  float a=(float)g.w/2,b=(float)g.h/2;
+  c.drawBitmap(image,null,new RectF(-a,-b,a,b),new Paint(Paint.FILTER_BITMAP_FLAG|Paint.ANTI_ALIAS_FLAG));
+  c.restore();
+ }
+ double arm(Grip g,float scale){
+  double top=-g.h/2-dp(29)/scale;
+  double u=g.px(0,top),v=g.py(0,top);
+  if(u>=1&&u<=54&&v>=1&&v<=54)return top;
+  double bottom=-top;
+  u=g.px(0,bottom);v=g.py(0,bottom);
+  if(u>=1&&u<=54&&v>=1&&v<=54)return bottom;
+  return -Math.max(g.h/4,g.h/2-dp(26)/scale);
+ }
+ void handles(Canvas c,Grip g,float scale){
+  c.save();c.translate((float)g.x,(float)g.y);c.rotate(g.angle);
+  Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+  float a=(float)g.w/2,b=(float)g.h/2,r=dp(5)/scale,t=(float)arm(g,scale);
+  p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(1)/scale);p.setColor(0xff09695f);
+  c.drawRect(-a,-b,a,b,p);c.drawLine(0,t<0?-b:b,0,t,p);
+  p.setStyle(Paint.Style.FILL);
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+   if(i==0&&j==0||i==0&&a<2*r||j==0&&b<2*r)continue;
+   p.setColor(Color.WHITE);c.drawCircle(i*a,j*b,r*1.23f,p);
+   p.setColor(0xff08786c);c.drawCircle(i*a,j*b,r,p);
+  }
+  p.setColor(0xff562806);c.drawCircle(0,t,1.85f*r,p);
+  p.setColor(0xffffae53);c.drawCircle(0,t,1.5f*r,p);
+  p.setColor(0xff562806);c.drawCircle(0,t,.55f*r,p);
+  c.restore();
+ }
+ String dimensions(Grip g){
+  return Engine.f(Math.round(g.w*100)/100.)+" × "+Engine.f(Math.round(g.h*100)/100.)+" mm  ·  "+g.angle+"°";
+ }
+ boolean dragDesign(View view,MotionEvent event){
+  float scale=Math.max(1,Math.min(view.getWidth(),view.getHeight())-dp(28))/55f;
+  float u=(event.getX()-view.getWidth()/2f)/scale+27.5f,t=(event.getY()-dp(14))/scale;
+  int action=event.getActionMasked();
+  if(action==MotionEvent.ACTION_DOWN){
+   if(page!=0||busy||strip!=null||art==null||source==null||e==null||!pending().isEmpty())return false;
+   double a=art.w/2,b=art.h/2,l=art.localX(u-art.x,t-art.y),m=art.localY(u-art.x,t-art.y);
+   double distance=dp(17)/scale;
+   handleX=handleY=0;blocked=false;
+   rotating=Math.hypot(l,m-arm(art,scale))<distance;
+   if(!rotating){
+    boolean inside=Math.abs(l)<=a&&Math.abs(m)<=b;
+    boolean centre=Math.abs(l)<a*.45&&Math.abs(m)<b*.45;
+    if(!centre)for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+     if(i==0&&j==0||i==0&&a<2*dp(5)/scale||j==0&&b<2*dp(5)/scale)continue;
+     double d=Math.hypot(l-i*a,m-j*b);
+     if(d<distance){handleX=i;handleY=j;distance=d;}
+    }
+    if(!inside&&handleX==0&&handleY==0)return false;
+   }
+   touchX=u;touchY=t;drag=art;view.getParent().requestDisallowInterceptTouchEvent(true);return true;
+  }
+  if(drag==null)return false;
+  boolean done=action==MotionEvent.ACTION_UP;
+  if(done||action==MotionEvent.ACTION_MOVE){
+   double dx=u-touchX,dy=t-touchY;
+   if(rotating){
+    double rad=Math.atan2(t-art.y,u-art.x)-Math.atan2(touchY-art.y,touchX-art.x);
+    Grip candidate=art.rotate(art.angle+(int)Math.round(Math.toDegrees(rad)));
+    blocked=!candidate.fits();
+    if(!blocked)drag=candidate.move(art.x,art.y);
+   }else if(handleX!=0||handleY!=0)drag=art.resize(handleX,handleY,dx,dy,ratioLock.isChecked());
+   else drag=art.move(art.x+dx,art.y+dy);
+   info.setText(blocked?"Too large to rotate · resize first":dimensions(drag)+"  ·  X "+Engine.f(drag.frame(.1).x)+" Y "+Engine.f(drag.frame(.1).y));
+  }
+  if(done||action==MotionEvent.ACTION_CANCEL){
+   Grip next=drag;drag=null;view.getParent().requestDisallowInterceptTouchEvent(false);
+   if(done&&!busy&&!blocked)setPlace(next);else refresh();
+   if(blocked)log.setText("Rotation cancelled · resize first");
+  }
+  bed.invalidate();return true;
+ }
  void prepare(){
  if(source==null)throw new IllegalArgumentException("Choose artwork first");
- if(strip!=null&&(mode()!=0||hatchBox.isChecked()||!size.getText().toString().equals("33")))throw new IllegalArgumentException("Close the strip in Passes or use Image, 33 mm, crosshatch off");
- int mm=num(size,1,51);lastSize=mm;
- int[] fit=Photo.fit(source.getWidth(),source.getHeight(),mm);
- int w=fit[0],h=fit[1];
- if(bigDots()){w=Math.max(1,Math.round(w/2f));h=Math.max(1,Math.round(h/2f));}
+ if(strip!=null&&(mode()!=0||hatchBox.isChecked()))throw new IllegalArgumentException("Close the strip in Passes or use Image, 33 mm, crosshatch off");
+ double pitch=bigDots()?.2:.1;
+ Placement bounds=art.frame(pitch);
+ if(place==null||place.x!=bounds.x||place.y!=bounds.y||place.w!=bounds.w||place.h!=bounds.h){
+  place=bounds;framed=null;
+ }
+ int w=(int)Math.round(place.w/pitch),h=(int)Math.round(place.h/pitch);
+ double mm=Math.max(place.w,place.h);
  Bitmap small=source;
- while(filter()!=0&&small.getWidth()>2*w&&small.getHeight()>2*h)
+ while(filter()!=0&&small.getWidth()>2*art.w/pitch&&small.getHeight()>2*art.h/pitch)
   small=Bitmap.createScaledBitmap(small,small.getWidth()/2,small.getHeight()/2,true);
- small=Bitmap.createScaledBitmap(small,w,h,true);
  int chosen=filter();
- int[] a=new int[w*h],gray=new int[w*h];small.getPixels(a,0,w,0,0,w,h);
+ int[] a=new int[w*h],gray=new int[w*h];
+ Bitmap rasterImage=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
+ Canvas target=new Canvas(rasterImage);
+ target.scale((float)(1/pitch),(float)(1/pitch));
+ target.translate((float)-place.x,(float)(place.y+place.h-55));
+ renderArt(target,small,art);
+ rasterImage.getPixels(a,0,w,0,0,w,h);rasterImage.recycle();
  boolean any=false;
  for(int j=0;j<a.length;j++){
   int c=a[j];
@@ -641,7 +759,7 @@ public class Main extends Activity {
   a[j]=chosen==0?Math.round(dark/17f)*17:Photo.darkness(c);
  }
  // Darkness stops at 255. Threshold 256 skips contour creation for image-only jobs.
- e=new Engine(w,h,a,mode()==0?256:threshold.getProgress()+1,mm,outer.isChecked(),spacing(),inset());
+ e=new Engine(w,h,a,mode()==0?256:threshold.getProgress()+1,mm,outer.isChecked(),spacing(),inset(),place);
  if(mode()!=1&&strip==null&&filter()!=0){
   int[] raster=Photo.process(a,w,filter(),bright.getProgress()-50,contrast.getProgress()+25,gamma.getProgress()+50,sharp.isChecked(),cut.getProgress()+1);
   System.arraycopy(raster,0,a,0,a.length);
@@ -649,7 +767,7 @@ public class Main extends Activity {
  for(int j=0;j<a.length;j++){gray[j]=Color.argb(a[j],0,0,0);any|=a[j]>0;}
  if(spacing()>0)for(int i=0;i<gray.length;i++)if(!e.marked(i%w,i/w))gray[i]=0;
  preview=Bitmap.createBitmap(gray,w,h,Bitmap.Config.ARGB_8888);
- info.setText(Engine.f(w*e.step)+" × "+Engine.f(h*e.step)+" mm"+(mode()==1?"":" · "+Photo.names[filter()]+" · "+Engine.f(e.step)+" mm")+(mode()==0?"":" · "+e.paths.size()+" contours")+(spacing()>0?" · Crosshatch "+spacingText():"")+(inset()>0?" · Inset "+Engine.f(inset()*.1)+" mm":""));bed.invalidate();
+ info.setText(dimensions(art)+"  ·  Frame X "+Engine.f(place.x)+"   Y "+Engine.f(place.y)+" mm   ·   "+Engine.f(w*e.step)+" × "+Engine.f(h*e.step)+" mm"+(mode()==1?"":" · "+Photo.names[filter()]+" · "+Engine.f(e.step)+" mm")+(mode()==0?"":" · "+e.paths.size()+" contours")+(spacing()>0?" · Crosshatch "+spacingText():"")+(inset()>0?" · Inset "+Engine.f(inset()*.1)+" mm":""));bed.invalidate();
  if(!any)throw new IllegalArgumentException("Artwork is blank");}
  void enable(View v,boolean on){v.setEnabled(on);if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)enable(g.getChildAt(i),on);}}
 
@@ -783,14 +901,14 @@ public class Main extends Activity {
  }else result=trial?new SdTrial(wifi.getSocketFactory()).run(s):card?Card.inspect(s,wifi.getSocketFactory()):motion?(positioned?cycle.move(s,x,y,points):cycle.homeThenMove(s,points)):home?cycle.run(s):Report.collect(s);
  if(home)cycle.position(result,0,0);
  if(travel)result="Verified\n"+result;}
- }catch(Exception ex){result=(light>0?"Laser state unverified. Check machine immediately.\n":travel?"Position unverified. Check machine.\n":"Connection: ")+ex.getMessage()+(travel?cycle.details():"");}
+ }catch(Exception ex){result=(burn&&cycle.last.startsWith("Second preflight")?"SD uploaded · playback not requested. Check machine.\n":light>0?"Laser state unverified. Check machine immediately.\n":travel?"Position unverified. Check machine.\n":"Connection: ")+ex.getMessage()+(travel?cycle.details():"");}
  String msg=result;runOnUiThread(()->{if(isFinishing()||isDestroyed())return;if(travel)endTrack(msg,!cycle.cancelled&&msg.startsWith("Verified"));else if(!trial&&!card)showHead(Head.parse(msg),false);active=null;stop.setVisibility(8);root.setKeepScreenOn(false);busy=false;enable(nav,true);enable(controls,true);report=msg;lockStatus();
  if(travel){
  if(msg.startsWith("Verified")&&!cycle.cancelled){
  if(burn){
  try{double[] end=Burn.coords(msg);x=end[0];y=end[1];updatePos();log.setText("SD ended · idle · laser off");}
  catch(Exception ex){positioned=false;updatePos();log.setText("Check final position");}return;}
- if(motion&&points.length==5){framed=source;framedSize=lastSize;framedPort=tcp;}
+ if(motion&&points.length==5){framed=source;framedPlace=place;framedPort=tcp;}
  if(home){confirmOrigin(cycle.offset,tcp);return;}else{double[] last=points[points.length-1];x=last[0];y=last[1];positioned=true;}
  updatePos();log.setText(pos.getText());return;
  }

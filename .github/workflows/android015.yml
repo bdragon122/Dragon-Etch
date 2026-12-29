@@ -1,0 +1,21 @@
+name: Publish Dragon Etch Android 0.15.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/android015.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'bdragon122/Dragon-Etch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create v0.15.0-beta1 DragonEtch-0.15.0-rc3.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Dragon Etch 0.15.0 Android Public Beta 1" --notes-file ../RELEASE.md

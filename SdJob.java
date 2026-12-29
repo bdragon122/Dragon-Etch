@@ -10,8 +10,27 @@ class SdJob extends SdTrial{
  volatile boolean started;
  SdJob(SocketFactory wifi,Burn b){super(wifi);job=b;}
  void pre(Motion h,Socket s,double x,double y)throws IOException{
- if(Math.abs(x-job.e.X(0))>.001||Math.abs(y-(55-job.e.Y(0)))>.001)throw new IOException("Frame mismatch");
- String r=Report.collect(s);h.position(r,x,y);
+ pre(h,s,x,y,null);
+ }
+ private void pre(Motion h,Socket s,double x,double y,Ui afterUpload)throws IOException{
+ if(Math.abs(x-job.e.X(0))>.001||Math.abs(y-(job.e.bottom))>.001)throw new IOException("Frame mismatch");
+ String r=Report.collect(s);
+ // Recover only an explicit rejection of the first read-only query after readback.
+ // Never replay the upload, motion or playback request on a communication failure.
+ if(afterUpload!=null&&!started&&!h.cancelled&&r.endsWith("\n$G error:1")){
+  String state=Motion.unique(r,"<");
+  if(idleOff(state)&&!state.contains("|SD:")&&(!state.contains("|Ov:")||state.matches(".*[|]Ov:100,100,100[|>].*"))){
+   Motion.checkPosition(state,x,y);
+   h.last="Second preflight · $G error:1 · read-only retry";
+   afterUpload.update("Checking controller again · SD playback not requested");
+   try{Thread.sleep(500);}catch(InterruptedException e){Thread.currentThread().interrupt();throw new IOException("Interrupted");}
+   if(h.cancelled)throw new IOException("Cancelled before recheck");
+   r=Report.collect(s);
+  }
+ }
+ h.position(r,x,y);
+ String status=Motion.unique(r,"<");
+ if(!idleOff(status)||status.contains("|SD:"))throw new IOException("Expected idle, zero output and no active SD job");
  for(String v:new String[]{"$30=1000.000","$31=0.000","$110=1000.000","$111=1000.000"})
  if(!r.contains("\n"+v+"\n"))throw new IOException("Check "+v);
  if(r.contains("|Ov:")&&!r.matches("(?s).*\\|Ov:100,100,100[|>].*"))throw new IOException("Check overrides");
@@ -37,7 +56,7 @@ class SdJob extends SdTrial{
  ui.update("Checking every byte · "+file);
  h.last="Readback";
  if(!data.equals(http("/SD/"+file,null)))throw new IOException("Readback mismatch. Playback blocked.");
- h.last="Second preflight";pre(h,s,x,y);
+ h.last="Second preflight";pre(h,s,x,y,ui);
  if(h.cancelled)throw new IOException("Cancelled before start");
  synchronized(h){
  if(h.cancelled)throw new IOException("Cancelled before start");

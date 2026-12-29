@@ -5,7 +5,7 @@ import javax.net.SocketFactory;
 /** Inspects SD support without uploading a job. */
 class Card {
  static String inspect(Socket s,SocketFactory wifi)throws IOException{
- StringBuilder b=new StringBuilder("Dragon Etch 0.14.4-beta2 · SD check\n");
+ StringBuilder b=new StringBuilder("Dragon Etch 0.15.0-rc3 · SD check\n");
  s.setSoTimeout(6000);
  BufferedReader in=new BufferedReader(new InputStreamReader(s.getInputStream(),"UTF-8"));
  for(String q:new String[]{"?","$I","$SD/List"}){

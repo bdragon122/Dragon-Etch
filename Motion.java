@@ -34,7 +34,9 @@ class Motion extends Home {
  void position(String r,double x,double y)throws IOException{
   // Each machine may have its own G54. A changed offset makes the previously checked origin unreliable.
   if(!coordinates(r).equals(offset))throw new IOException("G54 changed or unverified. Home X/Y again.");
-  String state=unique(r,"<");
+  checkPosition(unique(r,"<"),x,y);
+ }
+ static void checkPosition(String state,double x,double y)throws IOException{
   if(!state.startsWith("<Idle|")||state.indexOf("|WPos:")!=state.lastIndexOf("|WPos:"))
    throw new IOException("Ambiguous position");
   int i=state.indexOf("|WPos:");
@@ -55,7 +57,11 @@ class Motion extends Home {
   catch(IOException ex){offset=old;throw ex;}
  }
  static double[][] frame(double w,double h)throws IOException{
- double l=(55-w)/2,b=(55-h)/2,r=55-l,t=55-b;
+ return frame((55-w)/2,(55-h)/2,w,h);
+ }
+ static double[][] frame(double l,double b,double w,double h)throws IOException{
+ double r=Double.parseDouble(Engine.f(l+w)),t=Double.parseDouble(Engine.f(b+h));
+ if(!(l>=2&&b>=2&&w>=.099&&h>=.099&&l+w<=53.000001&&b+h<=53.000001))throw new IOException("Frame outside artwork area");
  check(l,b);check(r,t);
  return new double[][]{{l,b},{r,b},{r,t},{l,t},{l,b}};
  }
@@ -81,7 +87,7 @@ class Motion extends Home {
   double w=points[1][0]-points[0][0],h=points[2][1]-points[1][1];
   if(!(w>=.099&&h>=.099&&w<=51.00001&&h<=51.00001))throw new IOException("Invalid frame size");
   // Rebuild the rectangle before allowing laser output. Never accept arbitrary waypoints here.
-  double[][] expected=frame(w,h);
+  double[][] expected=frame(points[0][0],points[0][1],w,h);
   for(int i=0;i<5;i++)for(int j=0;j<2;j++)
    if(!(Math.abs(expected[i][j]-points[i][j])<.0001))throw new IOException("Invalid frame path");
   return trace(s,x,y,expected,level);
