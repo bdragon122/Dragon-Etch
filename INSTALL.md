@@ -1,6 +1,6 @@
 # Install Dragon Etch on Android
 
-This is a hobby project for the Hanboost T1 Pro. Use Android 8 or later. Start with the offline tools. The controller profile is deliberately restrictive and may refuse your particular machine. Do not change your firmware settings to get past a failed check.
+This is a hobby project targeting the Hanboost T1 family (T1 and T1 Pro, with either the 0.5 W or 1.6 W laser module). The current build has been hardware-tested on Daniel's T1 Pro with a 1.6 W module; other combinations need validation. Use Android 8 or later. Start with the offline tools. The controller profile is deliberately restrictive and may refuse your particular machine. Do not change your firmware settings to get past a failed check.
 
 1. Finish any current job and check that the machine has stopped. Never switch versions to get around an unresolved SD job. Each app has its own pending record.
 2. Download DragonEtch-0.15.0-rc3.apk from this repository. If you check hashes, compare the APK SHA-256 with [SHA256SUMS](downloads/SHA256SUMS).
@@ -11,7 +11,7 @@ This is a hobby project for the Hanboost T1 Pro. Use Android 8 or later. Start w
 
 Only use a suitable enclosure, extraction, wavelength-appropriate protection and compatible material. Follow the manufacturer's instructions. Stay at the machine with the physical cutoff accessible. Wireless stop can fail. An SD job can keep running without the phone.
 
-Join the T1 Pro Wi-Fi. Open Device and read the machine report. Check settings and clear the work area. Use Home X/Y and confirm bottom-left only after checking the physical position. If home, direction or travel looks wrong, stop. Check laser-off framing and the SD test before considering engraving. Frame again after changes. The app homes again before engraving.
+Join your T1 or T1 Pro's Wi-Fi. Open Device and read the machine report. Check settings and clear the work area. Use Home X/Y and confirm bottom-left only after checking the physical position. If home, direction or travel looks wrong, stop. Check laser-off framing and the SD test before considering engraving. Frame again after changes. The app homes again before engraving.
 
 If a job disconnects, check the actual machine first. Device → Reconnect to SD job checks status without starting another job. Idle alone does not prove completion. Do not clear app data, reinstall, retry or start another job while the outcome is unknown. Only use reset recovery after physically confirming the same machine stopped and was power cycled. Re-home afterwards.
 
