@@ -1,6 +1,6 @@
 # Dragon Etch for Windows — 0.1.1 offline alpha
 
-**Private development preview, not a machine controller.** No network, serial, motion, laser output, SD operations or machine-ready G-code are implemented. The Android beta remains separate and unchanged.
+**Private development preview, not a machine controller.** No network, serial, motion, laser output, SD operations or machine-ready G-code are implemented. The Android beta remains separate and unchanged. The future hardware compatibility target is the whole Hanboost T1 family: T1 and T1 Pro with either 0.5 W or 1.6 W laser modules. No hardware combinations are validated in this offline Windows alpha.
 
 This is a native C# / WPF workbench, designed around resizable desktop panels rather than the Android tabs. It uses the original GPL-3.0 Dragon Etch photo algorithms (Photo.java) for transparent-image luma, size fitting, tonal controls and Jarvis, Floyd–Steinberg, Stucki, threshold and greyscale processing. Outline and crosshatch are visual approximations, not machine-path parity.
 
