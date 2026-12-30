@@ -6,14 +6,25 @@ It's turned into quite a project! There seems to be quite a bit of interest from
 
 ## What it does
 
-- Connects directly to the Hanboost T1 Pro over Wi-Fi.
+- Connects directly over Wi-Fi, with the Hanboost T1 family as its compatibility target.
 - Works with images, traced outlines and combined engraving modes.
 - Lets you adjust photos, preview dithering and use crosshatch fills.
 - Has material presets, a job preview and an estimated engraving time.
 - Includes an offline simulation mode for trying things out without connecting the laser.
 - Supports Android phones and tablets, including foldables.
 
-The main focus for now is the T1 Pro with the 0.5W and 1.6W modules. Other machines aren't supported at this stage.
+## Hanboost T1 family compatibility
+
+Dragon Etch is intended for the Hanboost T1 family, whether you have the standard T1 or T1 Pro, with either the 0.5 W or 1.6 W laser module. This is the compatibility target, not a claim that every combination has been hardware-tested.
+
+| Engraver | Module | Android RC3 hardware test status |
+| --- | --- | --- |
+| T1 | 0.5 W | Community validation needed |
+| T1 | 1.6 W | Community validation needed |
+| T1 Pro | 0.5 W | Community validation needed |
+| T1 Pro | 1.6 W | Tested on Daniel's machine |
+
+Select the module actually fitted, not just the model name. Controller revisions, firmware versions and calibration may differ; existing machine checks remain mandatory. Windows, Apple and Embedded are separate development versions and need their own validation. Other engraver families are outside the current scope.
 
 In Design, drag to position artwork, resize with the teal handles and rotate with the orange handle. Unlock the aspect ratio to stretch a design. You can also centre or flip it.
 
@@ -33,7 +44,7 @@ Screenshots are from the earlier 0.14.0 foldable layout. Home confirmation and j
 
 ## Helping out
 
-I'm doing this as a hobby, so I really appreciate anyone willing to give it a go, report bugs or suggest improvements. If you spot something odd, please open an [issue](https://github.com/bdragon122/Dragon-Etch/issues) and include your app version, phone or tablet, Android version and laser module if you know them. Please don't post personal details in public issues.
+I'm doing this as a hobby, so I really appreciate anyone willing to give it a go, report bugs or suggest improvements. If you spot something odd, please open an [issue](https://github.com/bdragon122/Dragon-Etch/issues) and include your app version, phone or tablet, Android version engraver model, firmware version and fitted laser module if you know them. Please don't post personal details in public issues.
 
 ## A little laser safety
 
