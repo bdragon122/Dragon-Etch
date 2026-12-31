@@ -2,10 +2,26 @@
 
 This is a hobby project targeting the Hanboost T1 family (T1 and T1 Pro, with either the 0.5 W or 1.6 W laser module). The current build has been hardware-tested on Daniel's T1 Pro with a 1.6 W module; other combinations need validation. Use Android 8 or later. Start with the offline tools. The controller profile is deliberately restrictive and may refuse your particular machine. Do not change your firmware settings to get past a failed check.
 
-1. Finish any current job and check that the machine has stopped. Never switch versions to get around an unresolved SD job. Each app has its own pending record.
-2. Download DragonEtch-0.15.0-rc3.apk from this repository. If you check hashes, compare the APK SHA-256 with [SHA256SUMS](downloads/SHA256SUMS).
-3. Open the APK. If Android asks, allow installation from the app you used to open it, then revoke that permission after installation. Leave Play Protect on. Stop if Android reports a security or signature problem.
-4. Open Dragon Etch, import your own image or sample.svg and try Passes → Simulate job offline. Select the correct module manually. Speeds and powers are material-specific. No preset certifies a setting as safe.
+Before installing or switching versions, finish any current job and check that the machine has stopped. Never switch versions to get around an unresolved SD job. Each app has its own pending record.
+
+## Google Play closed beta (recommended for testers)
+
+1. [Join the tester Google Group](https://groups.google.com/g/dragon-etch-beta-testers).
+2. Using the same Google account, [opt in to the closed test and install the app](https://play.google.com/apps/testing/uk.kes.dragonetch). If you already joined an internal test, leave that test first.
+3. Stay opted in for at least 14 consecutive days, use the app and report any problems via private Play feedback or [GitHub issues](https://github.com/bdragon122/Dragon-Etch/issues).
+
+## Direct APK (alternative)
+
+Installing the GitHub APK does not count as a Google Play test opt-in.
+
+1. Download DragonEtch-0.15.0-rc3.apk from this repository. If you check hashes, compare the APK SHA-256 with [SHA256SUMS](downloads/SHA256SUMS).
+2. Open the APK. If Android asks, allow installation from the app you used to open it, then revoke that permission after installation. Leave Play Protect on. Stop if Android reports a security or signature problem.
+
+## First offline test (either install method)
+
+With the engraver disconnected, open Dragon Etch, import your own image or sample.svg, move and rotate it and try Passes → Simulate job. Share your app version, Android version and what worked or didn't. If you have a T1-family engraver, optionally include the model and fitted laser module; feedback from owners of the 0.5 W module is especially welcome. Offline simulation does not establish physical hardware compatibility.
+
+Select the correct module manually. Speeds and powers are material-specific. No preset certifies a setting as safe.
 
 ## Before connecting
 
