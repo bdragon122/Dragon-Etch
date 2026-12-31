@@ -1,4 +1,6 @@
-# Install Dragon Etch on Android
+# Install WyrmEtch on Android
+
+WyrmEtch is the new name for Dragon Etch. The current beta still displays Dragon Etch; the existing package ID, test links, filenames and signing key are unchanged. Keep your installed app and beta opt-in.
 
 This is a hobby project targeting the Hanboost T1 family (T1 and T1 Pro, with either the 0.5 W or 1.6 W laser module). The current build has been hardware-tested on Daniel's T1 Pro with a 1.6 W module; other combinations need validation. Use Android 8 or later. Start with the offline tools. The controller profile is deliberately restrictive and may refuse your particular machine. Do not change your firmware settings to get past a failed check.
 
