@@ -30,6 +30,20 @@ In Design, drag to position artwork, resize with the teal handles and rotate wit
 
 ## Getting hold of it
 
+### Google Play closed beta (Android)
+
+If you'd like to help me get Dragon Etch onto Google Play, please use the closed beta:
+
+1. [Join the Dragon Etch beta testers Google Group](https://groups.google.com/g/dragon-etch-beta-testers).
+2. Using the **same Google account**, [opt in to the closed test and install Dragon Etch](https://play.google.com/apps/testing/uk.kes.dragonetch).
+3. Please stay opted in for at least 14 consecutive days, try the app and let me know how it goes. If you're already in the internal test, you'll need to leave that test before joining the closed beta.
+
+Even without connecting an engraver, you can help: import artwork, move and rotate it, then open Passes → Simulate job. Let me know what works and what doesn't through private Play feedback or [GitHub issues](https://github.com/bdragon122/Dragon-Etch/issues). Include your app and Android versions, and your engraver model and laser module if applicable. T1 and T1 Pro owners are welcome, especially 0.5 W owners. Offline testing does not confirm hardware compatibility.
+
+### Direct APK (alternative)
+
+The GitHub APK is still free to download, but installing it does not count as a Google Play closed-test opt-in.
+
 [Download Dragon Etch 0.15.0 public beta for Android](downloads/DragonEtch-0.15.0-rc3.apk?raw=true) · [Installation and first use](INSTALL.md) · [Release notes](RELEASE.md)
 
 I've tested the 0.15.0 RC3 build on my own T1 Pro with the 1.6 W module. I'm hoping other owners can help test compatibility. Framing defaults to laser off. Optional visible framing uses the engraving laser for one circuit at 0.5% to 3.0%. I haven't tested the 0.5 W module or every firmware version.
@@ -44,7 +58,7 @@ Screenshots are from the earlier 0.14.0 foldable layout. Home confirmation and j
 
 ## Helping out
 
-I'm doing this as a hobby, so I really appreciate anyone willing to give it a go, report bugs or suggest improvements. If you spot something odd, please open an [issue](https://github.com/bdragon122/Dragon-Etch/issues) and include your app version, phone or tablet, Android version engraver model, firmware version and fitted laser module if you know them. Please don't post personal details in public issues.
+I'm doing this as a hobby, so I really appreciate anyone willing to give it a go, report bugs or suggest improvements. If you spot something odd, please open an [issue](https://github.com/bdragon122/Dragon-Etch/issues) and include your app version, phone or tablet, Android version, engraver model, firmware version and fitted laser module if you know them. Please don't post personal details in public issues.
 
 ## A little laser safety
 
