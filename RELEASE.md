@@ -1,5 +1,7 @@
 # Dragon Etch 0.15.0 public beta for Android
 
+**Project name update (31 December 2026):** Dragon Etch is becoming WyrmEtch. This release is unchanged and still carries the original name. Existing testers should remain opted in using the same account.
+
 Thanks to Sébastien Dubé from the Hanboost Facebook group for suggesting that we make it easier to reshape and position artwork.
 
 - Drag artwork around the Design preview. Pull the teal handles to resize or unlock the aspect ratio to stretch it.
