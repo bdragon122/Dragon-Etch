@@ -8,7 +8,7 @@ final class Simulation implements Engine.Sink {
  double rapid,engraved,total;
  Simulation(Burn job)throws Exception{
   x[0]=(float)job.e.X(0);y[0]=(float)(job.e.bottom);
-  job.e.job(job.mode,job.rs,job.rp*10,job.vs,job.vp*10,this);
+  job.emit(this);
   if(engraved==0)throw new IllegalArgumentException("No powered moves");
  }
  public void send(String line)throws Exception{

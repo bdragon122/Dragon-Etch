@@ -2,16 +2,19 @@ package uk.kes.etch;
 import java.util.*;
 class PlacementTest {
  public static void main(String[] args)throws Exception{
-  Placement p=new Placement(4,9,3,2,0,false,false);
-  int[] pix={1,2,3,4,5,6};
-  assert Arrays.equals(p.rotate().orient(pix,2,3),new int[]{4,1,5,2,6,3});
-  assert Arrays.equals(p.mirror(true).orient(pix,3,2),new int[]{3,2,1,6,5,4});
-  assert Arrays.equals(p.mirror(false).orient(pix,3,2),new int[]{4,5,6,1,2,3});
-  assert Arrays.equals(p.rotate().rotate().rotate().rotate().orient(pix,3,2),pix);
-  assert p.move(-5,100).x==2&&p.move(-5,100).y==51;
-  for(double v:new double[]{Double.NaN,1.99,50.01})try{new Placement(v,2,3,2,0,false,false);throw new AssertionError();}catch(IllegalArgumentException ok){}
+  Placement p=new Placement(4,9,3,2);
+  Grip art=Grip.from(p);
+  Grip turned=art.rotate(90);
+  assert turned.frame(.1).w==2&&turned.frame(.1).h==3;
+  assert turned.mirror(true).fx&&!turned.mirror(true).fy;
+  assert !turned.mirror(false).fx&&turned.mirror(false).fy;
+  assert turned.mirror(true).angle==270;
+  assert art.rotate(360).angle==0;
+  Placement corner=art.move(-5,-100).frame(.1);
+  assert corner.x==2&&corner.y==51;
+  for(double v:new double[]{Double.NaN,1.99,50.01})try{new Placement(v,2,3,2);throw new AssertionError();}catch(IllegalArgumentException ok){}
   for(int i=0;i<10;i++){
-   Placement a=i==9?p:p.align(i%3,i/3);
+   Placement a=i==9?p:new Placement(2+24*(i%3),2+24.5*(i/3),3,2);
    double[][] path=Motion.frame(a.x,a.y,a.w,a.h);
    MotionFrameTest.Device d=new MotionFrameTest.Device();
    d.controller.visible(d,0,0,path,5);

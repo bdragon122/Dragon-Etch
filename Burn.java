@@ -1,10 +1,8 @@
 package uk.kes.etch;
 import java.io.*;
-import java.net.*;
 /** Validates the selected passes. rs/rp are raster speed and power, vs/vp are vector speed and power. */
 class Burn {
  final Engine e;final int mode,rs,rp,vs,vp;
- int lines;
  Burn(Engine engine,int m,int a,int b,int c,int d)throws IOException{
  e=engine;mode=m;rs=a;rp=b;vs=c;vp=d;
  if(!(e.left>=1.999999&&e.bottom>=1.999999&&e.left+e.w*e.step<=53.000001&&e.bottom+e.h*e.step<=53.000001))throw new IOException("Artwork outside bed");
@@ -14,6 +12,11 @@ class Burn {
  boolean ink=false;for(int i:e.ink)if(i>0)ink=true;
  if(!ink)throw new IOException("Empty artwork");
  }
+ // The UI stores whole percentages. Both outputs use the controller scale of 1000.
+ void emit(Engine.Sink sink)throws Exception{
+  e.job(mode,rs,rp*10,vs,vp*10,sink);
+ }
+
  static void validate(int speed,int power)throws IOException{
  if(speed<1||speed>1000||power<1||power>100)throw new IOException("Check speed and power");
  }

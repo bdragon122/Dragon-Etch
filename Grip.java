@@ -51,6 +51,6 @@ final class Grip {
  Placement frame(double pitch){
   // Round outwards so the raster contains the rotated image, including its corners.
   double a=Math.ceil(width()/pitch-1e-7)*pitch,b=Math.ceil(height()/pitch-1e-7)*pitch;
-  return new Placement(Placement.clamp(x-a/2,a),Placement.clamp(55-y-b/2,b),a,b,0,false,false);
+  return new Placement(Placement.clamp(x-a/2,a),Placement.clamp(55-y-b/2,b),a,b);
  }
 }

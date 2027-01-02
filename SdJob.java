@@ -37,8 +37,7 @@ class SdJob extends SdTrial{
  }
  void generate(Home h)throws Exception{
  StringBuilder b=new StringBuilder("M5 S0\nG4 P1\n");
- // Burn stores whole percentages. Convert once to the controller scale, as Simulation does.
- job.e.job(job.mode,job.rs,job.rp*10,job.vs,job.vp*10,line->{
+ job.emit(line->{
  if(h.cancelled)throw new IOException("Cancelled before playback");
  b.append(line).append('\n');
  if(b.length()>12000000)throw new IOException("Job exceeds 12 MB");

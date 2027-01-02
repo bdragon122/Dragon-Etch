@@ -20,7 +20,7 @@ class PreflightTest {
   }
  }
  public static void main(String[] args)throws Exception{
-  Placement p=new Placement(5.06,8.02,.3,.3,0,false,false);
+  Placement p=new Placement(5.06,8.02,.3,.3);
   Engine e=new Engine(3,3,new int[]{255,0,0,0,0,0,0,0,0},128,.3,true,0,0,p);
   for(String f:new String[]{"once","repeat","alarm","cancel","offset","sd"}){
    Controller d=new Controller(f);Motion h=new Motion("[G54:-9.475,62.175,0.000]");

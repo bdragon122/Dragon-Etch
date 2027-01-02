@@ -415,9 +415,13 @@ public class Main extends Activity {
   if(source==null){e=null;bed.invalidate();info.setText("Import a photo");}else refresh();
   syncMode();log.setText(strip==null?"Test strip closed":"Test strip · 33 × 2 mm · frame before engraving");
  }
- void applyPower(int m,int high){
-  if(m==1||filter()!=5)return;
-  e.floorPower=num(minimum,0,high-1)*10;
+ Burn selectedJob(int mode)throws IOException{
+  int imageSpeed=mode==1?0:num(rs,1,1000);
+  int black=mode==1?0:num(rp,1,100);
+  int outlineSpeed=mode==0?0:num(vs,1,1000);
+  int outlinePower=mode==0?0:num(vp,1,100);
+  if(mode!=1&&filter()==5)e.floorPower=num(minimum,0,black-1)*10;
+  return new Burn(e,mode,imageSpeed,black,outlineSpeed,outlinePower);
  }
  void syncMode(){
  if(rs==null)return;options();
@@ -436,10 +440,8 @@ public class Main extends Activity {
  void simulate(){
  if(busy||!pending().isEmpty()){log.setText("Check the current job first");return;}
  try{
- prepare();int m=mode();
- int a=m==1?0:num(rs,1,1000),b=m==1?0:num(rp,1,100),c=m==0?0:num(vs,1,1000),d=m==0?0:num(vp,1,100);
- applyPower(m,b);
- SimulatorView.open(this,new Burn(e,m,a,b,c,d));
+ prepare();
+ SimulatorView.open(this,selectedJob(mode()));
  }catch(Exception ex){log.setText(ex.getMessage());}
  }
  Spinner module;
@@ -514,10 +516,8 @@ public class Main extends Activity {
  if(!positioned||source==null||framed!=source||framedPlace!=place||framedPort!=num(port,1,65535))
  throw new IOException("Frame this artwork and size first.");
  prepare();if(framedPlace!=place||framed==null)throw new IOException("Frame this placement first");int m=mode();
- int a=m==1?0:num(rs,1,1000),b=m==1?0:num(rp,1,100),c=m==0?0:num(vs,1,1000),d=m==0?0:num(vp,1,100);
- applyPower(m,b);
- Burn job=new Burn(e,m,a,b,c,d);
- String msg="Module selected · "+module.getSelectedItem()+"\n"+(loadedData!=null&&loadedData.equals(currentPreset().encode())?"Material · "+loadedName+"\n":"Manual settings\n")+"Homes X/Y, returns to the frame corner with the laser off, then uploads and runs the SD job. Wait for SD running before switching apps.\n"+info.getText().toString()+(m==1?"":"\nImage · "+a+" mm/min · "+b+"% black"+(filter()==5?" · "+(e.floorPower/10)+"% minimum":"")+" · white off"+(strip!=null?"\n"+Photo.legend(e.floorPower/10,b):""))+(m==0?"":"\nOutline · "+c+" mm/min · "+d+"%")+
+ Burn job=selectedJob(m);
+ String msg="Module selected · "+module.getSelectedItem()+"\n"+(loadedData!=null&&loadedData.equals(currentPreset().encode())?"Material · "+loadedName+"\n":"Manual settings\n")+"Homes X/Y, returns to the frame corner with the laser off, then uploads and runs the SD job. Wait for SD running before switching apps.\n"+info.getText().toString()+(m==1?"":"\nImage · "+job.rs+" mm/min · "+job.rp+"% black"+(filter()==5?" · "+(e.floorPower/10)+"% minimum":"")+" · white off"+(strip!=null?"\n"+Photo.legend(e.floorPower/10,job.rp):""))+(m==0?"":"\nOutline · "+job.vs+" mm/min · "+job.vp+"%")+
  "\n\nConfirm the frame matches the material, settings suit the module, enclosure is closed and extraction is running. Stay at the power switch. Wireless stop can fail.";
  ProgressDialog wait=ProgressDialog.show(this,"Checking job","Estimating motion time…",true,true);
  new Thread(()->{
@@ -722,7 +722,8 @@ public class Main extends Activity {
     if(!blocked)drag=candidate.move(art.x,art.y);
    }else if(handleX!=0||handleY!=0)drag=art.resize(handleX,handleY,dx,dy,ratioLock.isChecked());
    else drag=art.move(art.x+dx,art.y+dy);
-   info.setText(blocked?"Too large to rotate · resize first":dimensions(drag)+"  ·  X "+Engine.f(drag.frame(.1).x)+" Y "+Engine.f(drag.frame(.1).y));
+   Placement frame=drag.frame(.1);
+   info.setText(blocked?"Too large to rotate · resize first":dimensions(drag)+"  ·  X "+Engine.f(frame.x)+" Y "+Engine.f(frame.y));
   }
   if(done||action==MotionEvent.ACTION_CANCEL){
    Grip next=drag;drag=null;view.getParent().requestDisallowInterceptTouchEvent(false);
